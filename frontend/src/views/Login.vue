@@ -11,6 +11,7 @@
             name="email"
             id="email"
             placeholder="Email"
+            v-model="email"
             required
           >
           </div>
@@ -26,8 +27,9 @@
             required>
           <br>
           </div>
-      <button @click="LogIn"  class="center">LogIn</button>
-      <button @click='this.$router.push("/signup")' class="center">Signup</button>
+      <button class="button" @click="LogIn">Log In</button>
+      or<br>
+      <button class="button" @click='this.$router.push("/signup")'>Signup</button>
         </form>
       </div>
     </div>
@@ -40,7 +42,7 @@ import Header from "@/components/Header.vue";
 import Footer from "@/components/Footer.vue";
 export default {
 name: "LogIn", 
-
+components: { Header, Footer},
 data: function() {
     return {
    email: '',

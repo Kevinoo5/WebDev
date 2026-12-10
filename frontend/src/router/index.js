@@ -3,6 +3,7 @@ import AllPosts from "../views/AllPosts.vue";
 import APost from "../views/APost.vue";
 import AddPost from "../views/AddPost.vue";
 import Login from "../views/Login.vue";
+import SignUp from "../views/SignUp.vue";
 
 const routes = [
   {
@@ -36,6 +37,11 @@ const routes = [
     name: "Login",
     component: Login,
   },
+  {
+  path: "/signup",
+  name: "SignUp",
+  component: SignUp,
+  }
 ];
 
 const router = createRouter({
