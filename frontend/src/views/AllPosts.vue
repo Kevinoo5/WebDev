@@ -1,19 +1,25 @@
 <template>
-  <div class="AllPosts">
+  <div class="home">
     <Header />
-    <div id="post-list">
-    <h1>All Posts</h1>
-      <ul>
-        <div class="item" v-for="post in posts" :key="post.id">
-          <!-- / We are putting an anchor for each post, when we click on it, we will be directed to the specific post view (/apost/) /  -->
-          <a class="singlepost" :href="'/api/apost/' + post.id">
-            <span class="title"> <b>Title:</b> {{ post.title }} </span><br />
-            <span class="body"> <b>Body:</b> {{ post.body }} </span> <br />
-            <span class="url"> <b>Url:</b> {{ post.urllink }} </span> <br />
-          </a>
+    <main class="main-layout">
+      <div class="side"></div>
+
+      <div class="center">
+        <button class="button" @click="logout">Logout</button>
+
+        <section class="posts" aria-label="Posts">
+          <Post v-for="post in posts" :key="post.id" :post="post" />
+          <p v-if="posts.length === 0">No posts yet.</p>
+        </section>
+
+        <div class="bottom-buttons">
+          <button class="button" @click="$router.push('/addpost')">Add post</button>
+          <button class="button" @click="deleteAll">Delete all</button>
         </div>
-      </ul>
-    </div>
+      </div>
+
+      <div class="side"></div>
+    </main>
     <Footer />
   </div>
 </template>
@@ -22,31 +28,35 @@
 <script>
 import Header from "@/components/Header.vue";
 import Footer from "@/components/Footer.vue";
+import Post from "@/components/Post.vue";
+
+const API = "http://localhost:3000";
+
 export default {
-  name: "AllPosts",
+  name: "HomeView",
+  components: { Header, Footer, Post },
   data() {
-    return {
-      posts: [],
-    };
-  },
-    components: {
-    Footer,
-    Header,
+    return { posts: [] };
   },
   methods: {
-    fetchPosts() {
-      // You should remember how Fetch API works
-      // fetch is a GET request unless stated otherwise. Therefore, it will fetch all posts from the database
-      fetch(`http://localhost:3000/api/posts/`)
-        .then((response) => response.json())
-        .then((data) => (this.posts = data))
-        .catch((err) => console.log(err.message));
+    async fetchPosts() {
+      const res = await fetch(`${API}/api/posts`);//, { credentials: "include" }
+      this.posts = await res.json();
+    },
+    async logout() {
+      await fetch(`${API}/auth/logout`, { credentials: "include" });
+      this.$router.push("/login");
+    },
+    async deleteAll() {
+      await fetch(`${API}/api/posts`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      this.posts = [];
     },
   },
   mounted() {
-    // call fetchPosts() when this element (AllPosts) mounts 
-    this.fetchPosts();
-    console.log("mounted");
+    this.fetchPosts(); // punkt a: postitused laetakse automaatselt
   },
 };
 </script>

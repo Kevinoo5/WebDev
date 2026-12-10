@@ -1,9 +1,5 @@
 <template>
   <div>
-    <nav>
-      <router-link to="/api/allposts">Posts</router-link> |
-      <router-link to="/api/addpost">Add a Post</router-link>
-    </nav>
     <router-view />
   </div>
 </template>
