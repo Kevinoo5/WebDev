@@ -29,11 +29,17 @@ const createTblQuery = `
 
     ALTER TABLE "posttable"
     ADD COLUMN IF NOT EXISTS "created_at" TIMESTAMPTZ NOT NULL DEFAULT now();
+
+    CREATE TABLE IF NOT EXISTS "users" (
+        "id" SERIAL PRIMARY KEY,
+        "email" VARCHAR(200) NOT NULL UNIQUE,
+        "password" VARCHAR(200) NOT NULL
+    );
 `;
 
 execute(createTblQuery).then((result) => {
   if (result) {
-    console.log('"posttable" is ready');
+    console.log('tables is are ready');
   }
 });
 
