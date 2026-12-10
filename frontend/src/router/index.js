@@ -4,6 +4,7 @@ import APost from "../views/APost.vue";
 import AddPost from "../views/AddPost.vue";
 import Login from "../views/Login.vue";
 import SignUp from "../views/SignUp.vue";
+import Contact from "@/views/Contact.vue";
 
 const routes = [
   {
@@ -27,6 +28,11 @@ const routes = [
     component: AddPost,
   },
   {
+    path: "/contact",
+    name: "Contact",
+    component: Contact,
+  },
+  {
     //will route to AllPosts view if none of the previous routes apply
     path: "/:catchAll(.*)",
     name: "AllPosts",
@@ -38,10 +44,10 @@ const routes = [
     component: Login,
   },
   {
-  path: "/signup",
-  name: "SignUp",
-  component: SignUp,
-  }
+    path: "/signup",
+    name: "SignUp",
+    component: SignUp,
+  },
 ];
 
 const router = createRouter({
