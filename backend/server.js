@@ -1,13 +1,13 @@
-const express = require('express');
-const pool = require('./database');
-const cors = require('cors')
+const express = require("express");
+const pool = require("./database");
+const cors = require("cors");
 const port = process.env.PORT || 3000;
 
 const app = express();
 
 app.use(cors());
 
-//The express.json() function is a built-in middleware function in Express. 
+//The express.json() function is a built-in middleware function in Express.
 //It parses incoming requests with JSON payloads and is based on body-parser.
 app.use(express.json());
 
@@ -20,39 +20,34 @@ app.use(express.json());
 // The await keyword makes the function pause the execution and wait for a resolved promise before it continues
 // Syntax:  "async(req, res) => {let value = await promise}"
 
-/* 
 // Task 1
-app.post('/api/posts', async(req, res) => {
-    try {
-        console.log("a post request has arrived");
-        const post = req.body;
-        const newpost = await pool.query(
-            "INSERT INTO posttable(title, body, urllink) values ($1, $2, $3)    RETURNING*", [post.title, post.body, post.urllink]
-            // $1, $2, $3 are mapped to the first, second and third element of the passed array (post.title, post.body, post.urllink)
-            // The RETURNING keyword in PostgreSQL allows returning a value from the insert or update statement.
-            // using "*" after the RETURNING keyword in PostgreSQL, will return everything
-        );
-        res.json(newpost);
-    } catch (err) {
-        console.error(err.message);
-    }
-}); 
-*/
-
-/* 
-// Task 2
-app.get('/api/posts', async(req, res) => {
-    try {
-        console.log("get posts request has arrived");
-        const posts = await pool.query(
-            "SELECT * FROM posttable"
-        );
-        res.json(posts.rows);
-    } catch (err) {
-        console.error(err.message);
-    }
+app.post("/api/posts", async (req, res) => {
+  try {
+    console.log("a post request has arrived");
+    const post = req.body;
+    const newpost = await pool.query(
+      "INSERT INTO posttable(title, body, urllink) values ($1, $2, $3)    RETURNING*",
+      [post.title, post.body, post.urllink],
+      // $1, $2, $3 are mapped to the first, second and third element of the passed array (post.title, post.body, post.urllink)
+      // The RETURNING keyword in PostgreSQL allows returning a value from the insert or update statement.
+      // using "*" after the RETURNING keyword in PostgreSQL, will return everything
+    );
+    res.json(newpost);
+  } catch (err) {
+    console.error(err.message);
+  }
 });
- */
+
+// Task 2
+app.get("/api/posts", async (req, res) => {
+  try {
+    console.log("get posts request has arrived");
+    const posts = await pool.query("SELECT * FROM posttable");
+    res.json(posts.rows);
+  } catch (err) {
+    console.error(err.message);
+  }
+});
 
 /* 
 // Task 3
@@ -110,5 +105,5 @@ app.delete('/api/posts/:id', async(req, res) => {
 */
 
 app.listen(port, () => {
-    console.log("Server is listening to port " + port)
+  console.log("Server is listening to port " + port);
 });
