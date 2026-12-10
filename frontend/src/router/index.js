@@ -1,48 +1,46 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from "vue-router";
 import AllPosts from "../views/AllPosts.vue";
 import APost from "../views/APost.vue";
 import AddPost from "../views/AddPost.vue";
 import Login from "../views/Login.vue";
 
-const routes = [{
-        path: '/',
-        name: 'AllPosts',
-        component: () =>
-            import ("../views/AllPosts.vue")
-    },
-    {
-        path: "/api/allposts",
-        name: "AllPosts",
-        component: AllPosts,
-    },
-    {
-        path: "/api/apost/:id",
-        name: "APost",
-        component: APost,
-    },
-    {
-        path: "/api/addpost",
-        name: "AddPost",
-        component: AddPost,
-    },
-    { //will route to AllPosts view if none of the previous routes apply
-        path: "/:catchAll(.*)",
-        name: "AllPosts",
-        component: AllPosts,
-    },
-        {
-        path: "/login",
-        name: "Login",
-        component: Login,
-    }
-    
-]
+const routes = [
+  {
+    path: "/",
+    name: "AllPosts",
+    component: () => import("../views/AllPosts.vue"),
+  },
+  {
+    path: "/allposts",
+    name: "AllPosts",
+    component: AllPosts,
+  },
+  {
+    path: "/apost/:id",
+    name: "APost",
+    component: APost,
+  },
+  {
+    path: "/addpost",
+    name: "AddPost",
+    component: AddPost,
+  },
+  {
+    //will route to AllPosts view if none of the previous routes apply
+    path: "/:catchAll(.*)",
+    name: "AllPosts",
+    component: AllPosts,
+  },
+  {
+    path: "/login",
+    name: "Login",
+    component: Login,
+  },
+];
 
 const router = createRouter({
-    history: createWebHistory(process.env.BASE_URL),
-    routes
-})
+  history: createWebHistory(process.env.BASE_URL),
+  routes,
+});
 
-
-
-export default router
+export default router;
