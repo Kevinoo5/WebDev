@@ -50,7 +50,7 @@ export default {
     async deleteAll() {
       await fetch(`${API}/api/posts`, {
         method: "DELETE",
-        credentials: "include",
+        //credentials: "include",
       });
       this.posts = [];
     },

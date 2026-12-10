@@ -203,6 +203,16 @@ app.delete("/api/posts/:id", async (req, res) => {
   }
 });
 
+app.delete("/api/posts/", async (req, res) =>{
+  try{
+    console.log("deleta all posts request has arrived");
+    const deletePosts = await pool.query("DELETE FROM posttable")
+    res.json(deletePosts);
+  }catch (err) {
+    console.error(err.message);
+  }
+});
+
 app.listen(port, () => {
   console.log("Server is listening to port " + port);
 });
