@@ -24,6 +24,15 @@ export default {
     };
   },
   methods: {
+    async authenticate() {
+      const res = await fetch(`${API}/auth/authenticate`, { credentials: "include" });
+      const json = await res.json();
+      const authenticated = json.authenticated
+      console.log(authenticated)
+      if (authenticated == false) {
+        this.$router.push("/login")
+      }
+    },
     addPost() {
       var data = {
         title: this.post.title,
@@ -48,6 +57,9 @@ export default {
         console.log("error");
       });
     },
+  },
+    mounted() {
+    this.authenticate();
   },
 };
 </script>

@@ -31,6 +31,15 @@ export default {
     };
   },
   methods: {
+    async authenticate() {
+      const res = await fetch(`${API}/auth/authenticate`, { credentials: "include" });
+      const json = await res.json();
+      const authenticated = json.authenticated
+      console.log(authenticated)
+      if (authenticated == false) {
+        this.$router.push("/login")
+      }
+    },
     fetchAPost(id) {
       // fetch one post with the specied id (id)
       fetch(`http://localhost:3000/api/posts/${id}`)
@@ -74,11 +83,8 @@ export default {
     },
   },
   mounted() {
-    // call fetchAPost() when this element mounts, and pass to it a route parameter  (id)
-    // Route parameters (this.$route.params.id) are named URL segments that are used to capture the values specified at their 
-    // position in the URL. The captured values are populated in the req.params object, with the name 
-    // of the route parameter specified in the path as their respective keys
     this.fetchAPost(this.$route.params.id);
+    this.authenticate();
   },
 };
 </script>
