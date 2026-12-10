@@ -3,7 +3,7 @@
     <Header />
     <div class="pagecontent">
       <div class="middlebox">
-        <form class="signup-form" @submit.prevent="SignUp">
+        <form class="signup-form" method="post" @submit.prevent="SignUp">
           <div class="form-row">
             <label for="email">Email</label>
             <input

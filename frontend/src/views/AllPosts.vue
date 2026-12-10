@@ -39,8 +39,17 @@ export default {
     return { posts: [] };
   },
   methods: {
+    async authenticate() {
+      const res = await fetch(`${API}/auth/authenticate`, { credentials: "include" });
+      const json = await res.json();
+      const authenticated = json.authenticated
+      console.log(authenticated)
+      if (authenticated == false) {
+        this.$router.push("/login")
+      }
+    },
     async fetchPosts() {
-      const res = await fetch(`${API}/api/posts`);//, { credentials: "include" }
+      const res = await fetch(`${API}/api/posts`, { credentials: "include" });
       this.posts = await res.json();
     },
     async logout() {
@@ -50,12 +59,13 @@ export default {
     async deleteAll() {
       await fetch(`${API}/api/posts`, {
         method: "DELETE",
-        //credentials: "include",
+        credentials: "include",
       });
       this.posts = [];
     },
   },
   mounted() {
+    this.authenticate();
     this.fetchPosts(); // punkt a: postitused laetakse automaatselt
   },
 };

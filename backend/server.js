@@ -93,8 +93,9 @@ app.post("/auth/login", async (req, res) => {
     const user = await pool.query("SELECT * FROM users WHERE email = $1", [
       email,
     ]);
-    if (user.rows.length === 0)
+    if (user.rows.length === 0) {
       return res.status(401).json({ error: "User is not registered" });
+    }
 
     /* 
         To authenticate users, you will need to compare the password they provide with the one in the database. 
@@ -109,8 +110,10 @@ app.post("/auth/login", async (req, res) => {
     //Checking if the password is correct
     const validPassword = await bcrypt.compare(password, user.rows[0].password);
     //console.log("validPassword:" + validPassword);
-    if (!validPassword)
+    if (!validPassword) {
+      console.log("password issue")
       return res.status(401).json({ error: "Incorrect password" });
+    }
 
     const token = await generateJWT(user.rows[0].id);
     res

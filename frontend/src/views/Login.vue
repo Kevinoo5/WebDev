@@ -3,7 +3,7 @@
     <Header />
     <div class="pagecontent">
       <div class="middlebox">
-        <form class="signup-form">
+        <form class="signup-form" @submit.prevent="LogIn">
           <div class="form-row">
             <label for="email">Email</label>
           <input
@@ -27,7 +27,7 @@
             required>
           <br>
           </div>
-      <button class="button" @click="LogIn">Log In</button>
+      <button class="button">Log In</button>
       or<br>
       <button class="button" @click='this.$router.push("/signup")'>Signup</button>
         </form>
@@ -63,8 +63,8 @@ LogIn() {
         headers: {
           "Content-Type": "application/json",
         },
-          credentials: 'include', //  Don't forget to specify this if you need cookies
-          body: JSON.stringify(data),
+        credentials: "include",
+        body: JSON.stringify(data),
       })
       .then((response) => response.json())
       .then((data) => {
