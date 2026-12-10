@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import AllPosts from "../views/AllPosts.vue";
 import APost from "../views/APost.vue";
 import AddPost from "../views/AddPost.vue";
+import Login from "../views/Login.vue";
 
 const routes = [{
         path: '/',
@@ -28,7 +29,13 @@ const routes = [{
         path: "/:catchAll(.*)",
         name: "AllPosts",
         component: AllPosts,
+    },
+        {
+        path: "/login",
+        name: "Login",
+        component: Login,
     }
+    
 ]
 
 const router = createRouter({
