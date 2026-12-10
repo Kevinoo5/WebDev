@@ -49,8 +49,10 @@ export default {
       }
     },
     async fetchPosts() {
-      const res = await fetch(`${API}/api/posts`, { credentials: "include" });
-      this.posts = await res.json();
+      if(this.authenticate){
+        const res = await fetch(`${API}/api/posts`, { credentials: "include" });
+        this.posts = await res.json();
+      }
     },
     async logout() {
       await fetch(`${API}/auth/logout`, { credentials: "include" });
