@@ -32,7 +32,7 @@ export default {
   },
   methods: {
     async authenticate() {
-      const res = await fetch(`${API}/auth/authenticate`, { credentials: "include" });
+      const res = await fetch(`http://localhost:3000/auth/authenticate`, { credentials: "include" });
       const json = await res.json();
       const authenticated = json.authenticated
       console.log(authenticated)
